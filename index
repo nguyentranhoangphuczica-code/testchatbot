@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Coze | Gemini</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d9e7ff, #f4f8ff);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      position: absolute;
+      top: 20px;
+      color: #004aad;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chatbot Coze</h1>
+
+  <script src="https://sf-cdn.coze.com/obj/unpkg-va/flow-platform/chat-app-sdk/1.2.0-beta.6/libs/oversea/index.js"></script>
+
+  <script>
+    // ✅ KHÔNG ghi token thật ở đây nếu public
+    const BOT_ID = '7560208977481777168';
+    const TOKEN = localStorage.getItem('coze_token') || prompt("Nhập token Coze của bạn:");
+
+    new CozeWebSDK.WebChatClient({
+      config: { bot_id: BOT_ID },
+      componentProps: { title: 'Coze Chatbot 💬' },
+      auth: {
+        type: 'token',
+        token: TOKEN,
+        onRefreshToken: function () {
+          return TOKEN;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
